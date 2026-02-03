@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Химия сабақ – Оқушыларды бағалау</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+    padding: 20px;
+    color: #333;
+  }
+
+  h2 {
+    text-align: center;
+    color: #00695c;
+    margin-bottom: 30px;
+    font-size: 28px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    background: #f9f9f9;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    border-radius: 15px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+  }
+
+  th {
+    background-color: #004d40;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  td button {
+    background-color: #00bcd4;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    margin: 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+  }
+
+  td button:hover {
+    background-color: #0097a7;
+    transform: scale(1.1);
+  }
+
+  td button:disabled {
+    background-color: #b2ebf2;
+    cursor: not-allowed;
+  }
+
+  .progress-container {
+    background-color: #e0f2f1;
+    border-radius: 10px;
+    height: 22px;
+    width: 140px;
+    margin: auto;
+    border: 1px solid #004d40;
+    position: relative;
+  }
+
+  .progress-bar {
+    background-color: #00796b;
+    height: 100%;
+    width: 0%;
+    text-align: center;
+    color: white;
+    font-size: 13px;
+    line-height: 22px;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+  }
+
+  /* Иконка стилі */
+  .task-icon {
+    font-size: 20px;
+    margin-right: 5px;
+  }
+
+</style>
+</head>
+<body>
+
+<h2>🧪 Химия сабақ – Оқушыларды бағалау 🧬</h2>
+
+<table id="studentsTable">
+  <thead>
+    <tr>
+      <th>Оқушы</th>
+      <th>🧫 Салыстыр да дәлелде</th>
+      <th>⚗️ Егер сен Менделеев болсаң...</th>
+      <th>🧪 Жеке жұмыс</th>
+      <th>Жалпы балл</th>
+      <th>Прогресс</th>
+    </tr>
+  </thead>
+  <tbody>
+  </tbody>
+</table>
+
+<script>
+// Оқушылар
+const students = ["Нұрсейіт","Ерасыл","Дегдар","Жания","Шұғыла","Нұрдаулет","Ерден","Нұрбаян"];
+const tasks = 3;
+const maxScore = 10;
+
+const tbody = document.querySelector("#studentsTable tbody");
+tbody.innerHTML = "";
+
+// Кестені жасау
+students.forEach(student => {
+    const tr = document.createElement("tr");
+    
+    // Аты-жөні
+    const tdName = document.createElement("td");
+    tdName.innerText = student + " 😊";
+    tr.appendChild(tdName);
+    
+    // Тапсырмалар
+    const taskEmojis = ["🧫","⚗️","🧪"];
+    for(let i=0;i<tasks;i++){
+        const td = document.createElement("td");
+        td.innerHTML = `<button onclick="changeScore(this,1)">+1 ${taskEmojis[i]}</button>
+                        <button onclick="changeScore(this,-1)">-1 ${taskEmojis[i]}</button>`;
+        tr.appendChild(td);
+    }
+    
+    // Жалпы балл
+    const tdTotal = document.createElement("td");
+    tdTotal.classList.add("total");
+    tdTotal.innerText = "0";
+    tr.appendChild(tdTotal);
+    
+    // Прогресс-бар
+    const tdProgress = document.createElement("td");
+    tdProgress.innerHTML = `<div class="progress-container">
+                                <div class="progress-bar">0/10</div>
+                            </div>`;
+    tr.appendChild(tdProgress);
+    
+    tbody.appendChild(tr);
+});
+
+// Балл қосу/азайту функциясы
+function changeScore(btn, delta){
+    const row = btn.parentElement.parentElement;
+    const totalCell = row.querySelector(".total");
+    const progressBar = row.querySelector(".progress-bar");
+    
+    let currentTotal = parseInt(totalCell.innerText);
+    let newTotal = currentTotal + delta;
+    
+    if(newTotal < 0) newTotal = 0;
+    if(newTotal > maxScore) newTotal = maxScore;
+    
+    totalCell.innerText = newTotal;
+    let percent = (newTotal / maxScore) * 100;
+    progressBar.style.width = percent + "%";
+    progressBar.innerText = `${newTotal}/${maxScore}`;
+}
+</script>
+
+</body>
+</html>
